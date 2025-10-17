@@ -1,8 +1,9 @@
 package dev.ltocca.loanranger.ORM.DAOInterfaces;
 
-import dev.ltocca.loanranger.DomainModel.BookCopy;
-import dev.ltocca.loanranger.DomainModel.Loan;
-import dev.ltocca.loanranger.DomainModel.Member;
+import dev.ltocca.loanranger.domainModel.BookCopy;
+import dev.ltocca.loanranger.domainModel.Library;
+import dev.ltocca.loanranger.domainModel.Loan;
+import dev.ltocca.loanranger.domainModel.Member;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -15,7 +16,7 @@ public interface ILoanDAO {
     Loan createLoan(BookCopy bookCopy, Member member);
 
     Optional<Loan> getLoanById(Long id);
-    
+
     Optional<Loan> getLoanByBookCopy(BookCopy bookCopy);
 
     Optional<Loan> getLoanByBookCopyId(Long bookCopyId);
@@ -32,10 +33,16 @@ public interface ILoanDAO {
 
     List<Loan> findActiveLoansByMember(Member member);
 
+    List<Loan> findActiveLoansByLibrary(Library library);
+
     List<Loan> findOverdueLoans();
 
     List<Loan> findMemberOverdueLoans(Long id);
 
+    List<Loan> listAllLoansByLibrary(Library workLibrary);
+
     void deleteLoan(Long id);
+
     void deleteLoan(Loan loan);
+
 }

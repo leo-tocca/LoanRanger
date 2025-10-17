@@ -1,9 +1,9 @@
 package dev.ltocca.loanranger.ORM.DAOInterfaces;
 
-import dev.ltocca.loanranger.DomainModel.Book;
-import dev.ltocca.loanranger.DomainModel.BookCopy;
-import dev.ltocca.loanranger.DomainModel.BookStatus;
-import dev.ltocca.loanranger.DomainModel.Library;
+import dev.ltocca.loanranger.domainModel.Book;
+import dev.ltocca.loanranger.domainModel.BookCopy;
+import dev.ltocca.loanranger.domainModel.BookStatus;
+import dev.ltocca.loanranger.domainModel.Library;
 
 import java.util.List;
 import java.util.Optional;
@@ -12,6 +12,14 @@ public interface IBookCopiesDAO {
     BookCopy createCopy(BookCopy bookCopy);
 
     Optional<BookCopy> getCopyById(Long id);
+
+    List<BookCopy> getAllBookCopies();
+
+    List<BookCopy> searchByTitle(String titleFragment);
+
+    List<BookCopy> searchByAuthor(String authorFragment);
+
+    List<BookCopy> searchByIsbn(String isbnFragment);
 
     void updateCopyStatus(BookCopy bookCopy);
 
